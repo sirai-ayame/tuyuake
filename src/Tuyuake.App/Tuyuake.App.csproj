@@ -1,0 +1,52 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows10.0.19041.0</TargetFramework>
+    <TargetPlatformMinVersion>10.0.17763.0</TargetPlatformMinVersion>
+    <RootNamespace>DropDownTerminal.App</RootNamespace>
+    <AssemblyName>tuyuake</AssemblyName>
+    <Product>tuyuake</Product>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <Platforms>x64</Platforms>
+    <RuntimeIdentifiers>win-x64</RuntimeIdentifiers>
+    <PlatformTarget>x64</PlatformTarget>
+    <Prefer32Bit>false</Prefer32Bit>
+    <UseWinUI>true</UseWinUI>
+    <WinUISDKReferences>false</WinUISDKReferences>
+    <WindowsPackageType>None</WindowsPackageType>
+    <EnableMsixTooling>false</EnableMsixTooling>
+    <DefineConstants>$(DefineConstants);DISABLE_XAML_GENERATED_MAIN</DefineConstants>
+    <LocalDebuggerWorkingDirectory>$(OutDir)</LocalDebuggerWorkingDirectory>
+  </PropertyGroup>
+  <ItemGroup>
+    <Manifest Include="$(ApplicationManifest)" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="..\Tuyuake.WebTerminal\dist\**\*">
+      <Link>web\%(RecursiveDir)%(Filename)%(Extension)</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" />
+    <PackageReference Include="Microsoft.Extensions.Logging" />
+    <PackageReference Include="Microsoft.Web.WebView2" />
+    <PackageReference Include="Microsoft.WindowsAppSDK" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Tuyuake.Contracts\Tuyuake.Contracts.csproj" />
+    <ProjectReference Include="..\Tuyuake.Settings\Tuyuake.Settings.csproj" />
+    <ProjectReference Include="..\Tuyuake.Shell\Tuyuake.Shell.csproj" />
+    <ProjectReference Include="..\Tuyuake.TerminalBridge\Tuyuake.TerminalBridge.csproj" />
+  </ItemGroup>
+  <Target Name="CopyWebView2LoaderToOutputRoot" AfterTargets="Build">
+    <PropertyGroup>
+      <_WebView2NativeDir>$(OutDir)runtimes\win-x64\native\</_WebView2NativeDir>
+    </PropertyGroup>
+    <Copy
+      SourceFiles="$(_WebView2NativeDir)WebView2Loader.dll"
+      DestinationFolder="$(OutDir)"
+      SkipUnchangedFiles="true"
+      Condition="Exists('$(_WebView2NativeDir)WebView2Loader.dll')" />
+  </Target>
+</Project>
